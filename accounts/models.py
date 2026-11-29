@@ -1,19 +1,19 @@
 from django.db import models
 
+
 from django.contrib.auth.models import AbstractUser
 
 # Create your models here.
+
 class User(AbstractUser):
 
-    phone = models.CharField(max_length=15,unique=True)
-
+    phone=models.CharField(max_length=15,unique=True)
     ROLE_CHOICES=(
-        ("tutor","tutor"),
-        ("student","student")
+        ('trainer','trainer'),
+        ('student','student')
     )
 
-    role = models.CharField(max_length=200,choices=ROLE_CHOICES,default="student")
-
+    role=models.CharField(max_length=200,choices=ROLE_CHOICES,default='student')
 
 
 class TrainerProfile(models.Model):
@@ -46,23 +46,24 @@ class StudentProfile(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
+        
         return f"StudentProfile: {self.user.username}"
-
 
 from django.db.models.signals import post_save
 
-def Created_Tranier_profile(sender,instance,created,**kwargs):
 
-    if created and instance.role == "tutor":
+def create_trainer_profile(sender,instance,created,**kwargs):
 
-        TrainerProfile.objects.create(User = instance)
+    if created and instance.role=='trainer':
 
-post_save.connect(Created_Tranier_profile,sender=User)
+        TrainerProfile.objects.create(user=instance)
 
-def created_student_profile(sender,instance,created,**kwargs):
+def create_student_profile(sender,instance,created,**kwargs):
 
-    if created and instance.role == "student":
+    if created and instance.role=='student':
 
-        StudentProfile.objects.create(User = instance)
+        StudentProfile.objects.create(user=instance)
 
-post_save.connect(created_student_profile,sender=User)
+
+post_save.connect(create_trainer_profile,sender=User)
+post_save.connect(create_student_profile,sender=User)

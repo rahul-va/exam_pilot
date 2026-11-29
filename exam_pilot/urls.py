@@ -16,7 +16,25 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from accounts.views import TrainerSignUpView
+from rest_framework.authtoken.views import ObtainAuthToken
+from accounts.views import TrainerRetrieveUpdateView
+from assessment.views import AssesmentListCreateView,AssesmentRetrieveUpdateDeleteView
+
+from question_management.views import QuestionCreateView,QuestionRetrieveUpdateDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    #accounts
+    path('trainer/signup/',TrainerSignUpView.as_view()),
+    #token
+    path('token/',ObtainAuthToken.as_view()),
+    #profile
+    path('trainer/profile/',TrainerRetrieveUpdateView.as_view()),
+    #assessment
+    path('trainer/assesments/',AssesmentListCreateView.as_view()),
+    path('trainer/assesment/<int:pk>/',AssesmentRetrieveUpdateDeleteView.as_view()),
+    #question
+    path('trainer/assesment/<int:pk>/question/',QuestionCreateView.as_view()), 
+    path('question/<int:pk>/',QuestionRetrieveUpdateDeleteView.as_view()),
 ]
