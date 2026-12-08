@@ -20,8 +20,12 @@ from accounts.views import TrainerSignUpView
 from rest_framework.authtoken.views import ObtainAuthToken
 from accounts.views import TrainerRetrieveUpdateView
 from assessment.views import AssesmentListCreateView,AssesmentRetrieveUpdateDeleteView
-
 from question_management.views import QuestionCreateView,QuestionRetrieveUpdateDeleteView
+from submissions_management.views import SubmissionListCreateView
+from submissions_management.views import SubmitSubmissionView
+from answers_management.views import AnswerListCreateView
+from answers_management.views import AnswerEvaluationView
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -37,4 +41,11 @@ urlpatterns = [
     #question
     path('trainer/assesment/<int:pk>/question/',QuestionCreateView.as_view()), 
     path('question/<int:pk>/',QuestionRetrieveUpdateDeleteView.as_view()),
+
+    #submission
+    path('submission/<int:submission_id>/question/<int:question_id>/answer/',AnswerListCreateView.as_view()),
+    path('answer/<int:pk>/evaluate/',AnswerEvaluationView.as_view()),
+    path('assessment/<int:pk>/submission/',SubmissionListCreateView.as_view()),
+    path('submission/<int:pk>/submit/',SubmitSubmissionView.as_view())
+
 ]

@@ -32,7 +32,7 @@ class SubmissionListCreateView(ListCreateAPIView):
     def perform_create(self,serializer):
 
         if self.request.user.role != 'student':
-                raise PermissionDenied("Only students can create submissions.")
+                raise PermissionDenied("Only students have  craete submissions.")
 
         assessment_id = self.kwargs.get('pk')
 
